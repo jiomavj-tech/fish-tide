@@ -43,8 +43,11 @@ isso ocupa da 75 à 379. Qualquer `node --check` tem que cobrir **65 até 379**,
 não só até a 74:
 
 ```bash
-sed -n '65,379p' index.html > /tmp/check.js && node --check /tmp/check.js
+sed -n '65,449p' index.html > /tmp/check.js && node --check /tmp/check.js
 ```
+
+(O script do app fecha na linha 450. Se blocos novos entrarem, confira com
+`grep -n '</script>' index.html` e ajuste o intervalo.)
 
 Esse bloco está fisicamente *depois* da linha 74, mas isso não é problema:
 `var` e `function` sofrem hoist dentro do mesmo escopo do bundle, então `n0`
@@ -304,3 +307,27 @@ O que resolve, em ordem de custo:
 2. **Estrangulamento incremental.** Montar um `src/` real com esbuild e migrar
    uma aba por vez do bundle para fonte de verdade, regerando o build a cada
    passo, com o app no ar o tempo todo.
+
+## Aba Pro: recursos dos módulos
+
+Um módulo de `ftProModulos` é `{id, nv, e, t, r, bl:[{h, p}], f?}`. Além de
+título (`h`) e texto (`p`), cada bloco aceita:
+
+- `art`: nome de um desenho em `ftArtes` (SVG em texto). `ftArtePro` desenha
+  o SVG acima do texto do bloco. Hoje existe `molinete`, a vista explodida
+  com 16 peças numeradas. Desenho próprio, feito para o app.
+- `c`: selo de certeza. `"c"` = conferido em fonte oficial (norma, manual de
+  fabricante, tábua da Marinha). `"p"` = prática de pesca, varia com o lugar.
+  Quem desenha é `ftSelo`.
+
+E o módulo aceita `f`: lista de fontes `{t, u}`, mostrada no fim por
+`ftFontesPro`.
+
+O nível `n4` ("Pesca na Ilha") reúne regras, calendário, vento/maré e os
+ambientes de Florianópolis.
+
+## Fichas de peixe: campo `lei`
+
+`ftPeixesFloripa` ganhou o campo opcional `lei`: tamanho mínimo da IN MMA
+53/2005 e defeso, quando existem. A ficha mostra num quadro "Regra" logo antes
+do aviso de cuidado. Quando a norma mudar, é só editar o texto desse campo.
