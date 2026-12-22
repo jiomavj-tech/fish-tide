@@ -23,12 +23,13 @@ Em resumo, o que o `ARQUITETURA.md` detalha:
 - edite por **substituição de string exata**, ancorada num trecho que aparece
   **exatamente uma vez**;
 - confira que o saldo de parênteses e chaves não mudou;
-- **rode `node --check`** sobre as linhas **65 a 379** extraídas. Passo
+- **rode `node --check`** sobre as linhas **65 a 449** extraídas (o script inteiro, até o `</script>`). Passo
   obrigatório: o saldo de parênteses não pega erro de aspas.
 
-O módulo da maré (`ftMare*`) já não cabe na linha 74 — é bloco legível com
-quebras de linha, da 75 à 379. Por isso o `node --check` vai até a 379, e não
-até a 74 como era antes.
+O módulo da maré (`ftMare*`) e o agrupamento do diário já não cabem na linha 74 —
+são blocos legíveis com quebras de linha, da 75 à 449. Por isso o `node --check`
+vai até a 449, onde o script fecha. Confira com `grep -n '</script>' index.html`
+se o número mudar.
 
 Conteúdo acrescentado depois do build entra como **bloco legível, com nome de
 verdade**, ancorado logo antes de `var Xv=[` (a lista de abas). É assim que estão
